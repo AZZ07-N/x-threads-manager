@@ -1,0 +1,95 @@
+// X Threads Manager — data model
+// See AGENTS.md / plan. SQLite via Prisma.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id             String    @id @default(cuid())
+  xUserId        String    @unique
+  handle         String
+  name           String?
+  accessToken    String
+  refreshToken   String?
+  tokenExpiresAt DateTime?
+  threads        Thread[]
+  createdAt      DateTime  @default(now())
+}
+
+model Thread {
+  id           String         @id @default(cuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String?
+  status       String // 'draft' | 'scheduled' | 'posting' | 'posted' | 'failed'
+  scheduledAt  DateTime?
+  postedAt     DateTime?
+  errorMessage String?
+  tweets       Tweet[]
+  metrics      ThreadMetrics?
+  autoDmRule   AutoDmRule?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([userId, status])
+  @@index([status, scheduledAt])
+}
+
+model Tweet {
+  id            String    @id @default(cuid())
+  threadId      String
+  thread        Thread    @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  position      Int
+  text          String
+  mediaPaths    String? // JSON array of local file paths (MVP: text only, field reserved)
+  postedTweetId String?
+  postedAt      DateTime?
+
+  @@unique([threadId, position])
+}
+
+model ThreadMetrics {
+  threadId    String   @id
+  thread      Thread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  impressions Int      @default(0)
+  likes       Int      @default(0)
+  replies     Int      @default(0)
+  reposts     Int      @default(0)
+  bookmarks   Int      @default(0)
+  refreshedAt DateTime
+}
+
+model AutoDmRule {
+  id           String            @id @default(cuid())
+  threadId     String            @unique
+  thread       Thread            @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  enabled      Boolean           @default(false)
+  keywords     String            // JSON array of strings; case-insensitive substring match
+  gateMessage  String
+  linkMessage  String
+  sinceReplyId String?           // cursor: highest reply id already processed
+  recipients   AutoDmRecipient[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model AutoDmRecipient {
+  id            String     @id @default(cuid())
+  ruleId        String
+  rule          AutoDmRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  xUserId       String
+  xUsername     String
+  createdAt     DateTime   @default(now())
+  gateSentCount Int        @default(0)
+  lastGateAt    DateTime?
+  linkSentAt    DateTime?
+  lastError     String?
+  updatedAt     DateTime   @updatedAt
+
+  @@unique([ruleId, xUserId])
+}

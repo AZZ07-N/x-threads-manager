@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/HUAWEI/AppData/Local/Microsoft/WinGet/Packages/**)",
+      "Read(//c/Users/HUAWEI/AppData/Local/Microsoft/WinGet/Links/**)",
+      "Bash(PATH=__TRACKED_VAR__/AppData/Local/Microsoft/WinGet/Links:__TRACKED_VAR__ bash ~/.claude/statusline-command.sh)",
+      "Bash(~/AppData/Local/Microsoft/WinGet/Packages/jqlang.jq_Microsoft.Winget.Source_8wekyb3d8bbwe/jq.exe *)",
+      "Bash(npm --version)",
+      "Bash(npx --yes create-next-app@latest . --ts --tailwind --app --src-dir --import-alias \"@/*\" --eslint --use-npm --no-turbopack)",
+      "Bash(NODE_OPTIONS=\"--use-system-ca\" npx --yes create-next-app@latest . --ts --tailwind --app --src-dir --import-alias \"@/*\" --eslint --use-npm --no-turbopack)",
+      "Bash(NODE_OPTIONS=\"--use-system-ca\" npx --yes create-next-app@latest x-threads-manager --ts --tailwind --app --src-dir --import-alias \"@/*\" --eslint --use-npm --no-turbopack --skip-install)",
+      "Bash(bash ~/.claude/usage-tracker.sh)",
+      "Bash(bash ~/.claude/statusline-command.sh)",
+      "Bash(command -v claude)",
+      "Bash(claude --version)",
+      "Bash(npm install *)",
+      "Bash(tasklist)",
+      "Read(//c/Users/HUAWEI/**)",
+      "Bash(npm config *)",
+      "Bash(NODE_OPTIONS=\"--use-system-ca\" npm install *)",
+      "Bash(NODE_OPTIONS=\"--use-system-ca\" npm run *)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}  %{size_download} bytes\\\\n\" http://localhost:3000)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(command -v chromium-cli chrome google-chrome chromium)",
+      "Read(//c/Program Files/Google/Chrome/Application/**)",
+      "Bash(curl -s 'http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__0bvka-p._.css')",
+      "Read(//tmp/**)",
+      "Skill(update-config)"
+    ]
+  }
+}
