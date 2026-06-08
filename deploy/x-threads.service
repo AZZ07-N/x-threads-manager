@@ -1,0 +1,17 @@
+[Unit]
+Description=X Threads Manager (Next.js production server + scheduler)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/x-threads
+EnvironmentFile=/home/ubuntu/x-threads/.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+# Caddy reverse proxy + HTTPS for X Threads Manager.
+# Replace <SUBDOMAIN>, <GATE_USER>, and <BCRYPT_HASH> on the server.
+# The basic_auth block is the PRIVACY GATE for phase 1 — delete it to go public.
+# (Directive is `basic_auth` on Caddy v2.8+; older versions use `basicauth`.)
+<SUBDOMAIN>.duckdns.org {
+    encode gzip
+
+    basic_auth {
+        <GATE_USER> <BCRYPT_HASH>
+    }
+
+    reverse_proxy 127.0.0.1:3000
+}
